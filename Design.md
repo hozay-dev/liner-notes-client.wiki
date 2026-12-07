@@ -1,4 +1,4 @@
-UML class diagram for Liner Notes. Listener, Curator and Admin are three user models that extend User (they share the users collection in MongoDB and the role field says which one it is).
+This is the class diagram for Liner Notes. Listener, Curator and Admin all extend User. They live in the same users collection in MongoDB and the role field says which one a user is.
 
 ```mermaid
 classDiagram
@@ -71,24 +71,27 @@ classDiagram
   Follow "*" --> "1" User : followed
 ```
 
-## Relationships
+## How things relate
 
 One to many
-- a User writes many Reviews
-- an Album has many Reviews
-- a Curator has many Crates
+- a user writes many reviews (I call them notes on the site)
+- an album has many reviews
+- a curator has many crates
 
 Many to many
-- User to User through Follow (who follows who)
-- User to Album through Save (the shelf)
-- Crate to Album through the crate items (an album can be in many crates, a crate has many albums)
+- users follow other users, thats the Follow collection
+- users save albums to their shelf, thats the Save collection
+- a crate has many albums and the same album can be in many crates, thats the items list inside each crate
 
 ## Domain objects
-- Album: our copy of an album from the iTunes Search API
-- Review: a note and a 1 to 5 rating
-- Crate: an ordered list of albums with a line about each one
+
+- Album is our own copy of an album from the iTunes Search API. It gets saved the first time somebody reviews it, saves it or puts it in a crate
+- Review is a note with a 1 to 5 rating
+- Crate is an ordered list of albums with a line about each one
 
 ## User models
-- Listener: favoriteGenre
-- Curator: specialty, website
-- Admin: moderationNote
+
+Every user has the fields on User. Each role adds its own
+- Listener has favoriteGenre
+- Curator has specialty and website
+- Admin has moderationNote, which only admins can see
